@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseCart — Customer Feedback Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/>
+        </svg>
+        <span class="brand-name">PulseCart</span>
+        <span class="brand-divider">/</span>
+        <span class="brand-context">Feedback Intelligence</span>
+      </div>
+
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-view="overview">Overview</button>
+        <button class="nav-tab" data-view="queue">Queue</button>
+        <button class="nav-tab" data-view="submit">Analyze &amp; n8n</button>
+        <button class="nav-tab" data-view="tests">Test Suite</button>
+        <button class="nav-tab" data-view="prompts">Prompts</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="status-indicator" id="geminiModeBadge">
+          <span class="dot"></span>
+          <span id="geminiModeText">Demo Mode</span>
+        </div>
+        <button class="btn-ghost" id="printReportBtn" title="Print / Save PDF">Export PDF</button>
+        <button class="btn-ghost" id="resetDataBtn" title="Reset sample dataset">Reset</button>
+        <button class="btn-primary" data-goto="submit">Analyze Feedback</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- OVERVIEW -->
+    <section id="view-overview" class="view-section active">
+      <div class="section-header">
+        <div>
+          <h1>Overview</h1>
+          <p class="section-sub">Automated sentiment classification, complaint extraction, and recommendations across e-commerce channels.</p>
+        </div>
+        <button class="btn-secondary" id="refreshBtn">Refresh</button>
+      </div>
+
+      <!-- 4-Metric Cards with Accent Borders & Icons -->
+      <div class="metrics-strip">
+        <div class="metric-cell accent-blue">
+          <div class="metric-top">
+            <span class="metric-label">Total Feedback</span>
+            <span class="metric-icon icon-blue">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </span>
+          </div>
+          <div class="metric-value" id="kpiTotal">12</div>
+          <div class="metric-meta">Forms, Gmail &amp; Reviews</div>
+        </div>
+        <div class="metric-cell accent-emerald">
+          <div class="metric-top">
+            <span class="metric-label">Sentiment Index</span>
+            <span class="metric-icon icon-emerald">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </span>
+          </div>
+          <div class="metric-value"><span id="kpiScore">56</span><span class="metric-unit">/100</span></div>
+          <div class="metric-meta">Gemini AI weighted score</div>
+        </div>
+        <div class="metric-cell accent-amber">
+          <div class="metric-top">
+            <span class="metric-label">Average Rating</span>
+            <span class="metric-icon icon-amber">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </span>
+          </div>
+          <div class="metric-value"><span id="kpiRating">3.17</span><span class="metric-unit">/5</span></div>
+          <div class="metric-meta"><span id="kpiMismatch">1</span> rating mismatch flagged</div>
+        </div>
+        <div class="metric-cell accent-rose">
+          <div class="metric-top">
+            <span class="metric-label">Open Action Items</span>
+            <span class="metric-icon icon-rose">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            </span>
+          </div>
+          <div class="metric-value" id="kpiFollowup">8</div>
+          <div class="metric-meta"><span id="kpiResolved">3</span> resolved so far</div>
+        </div>
+      </div>
+
+      <!-- Live n8n Automation Pipeline Strip -->
+      <div class="pipeline-strip">
+        <div class="pipe-step">
+          <span class="pipe-badge">1</span>
+          <div><strong>Multi-Channel Intake</strong><span>Google Forms, Gmail &amp; Webhook</span></div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step">
+          <span class="pipe-badge">2</span>
+          <div><strong>3-Prompt Gemini Chain</strong><span>Sentiment, Complaint &amp; Fix</span></div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step">
+          <span class="pipe-badge">3</span>
+          <div><strong>Automated Dashboard</strong><span>Live KPIs &amp; Queue Sync</span></div>
+        </div>
+        <div class="pipe-arrow">→</div>
+        <div class="pipe-step">
+          <span class="pipe-badge">4</span>
+          <div><strong>Gmail Escalation</strong><span>Instant Alert on Urgent Issues</span></div>
+        </div>
+      </div>
+
+      <!-- Main Workspace Grid -->
+      <div class="overview-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Recent Feedback</h2>
+              <p class="panel-sub">Click any row to inspect 3-prompt reasoning and recommendations</p>
+            </div>
+            <button class="btn-link" data-goto="queue">View all →</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Product / Service</th>
+                  <th>Feedback</th>
+                  <th>Sentiment</th>
+                  <th>Rating</th>
+                </tr>
+              </thead>
+              <tbody id="recentTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="side-stack">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Sentiment Distribution</h2>
+            </div>
+            <div class="donut-box">
+              <div id="sentimentDonut" class="donut-svg-wrap"></div>
+              <div class="dist-list" id="sentimentDistList" style="flex:1;"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Top Complaint Categories</h2>
+            </div>
+            <div class="bar-list" id="complaintBarList"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h2>Priority AI Recommendations</h2>
+            </div>
+            <div class="rec-list" id="priorityRecList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUEUE -->
+    <section id="view-queue" class="view-section">
+      <div class="section-header">
+        <div>
+          <h1>Feedback Queue</h1>
+          <p class="section-sub">Triage customer feedback, verify sarcasm/mixed cases, and mark items resolved.</p>
+        </div>
+        <input type="text" id="queueSearch" class="input-search" placeholder="Search feedback, product, or tag..." />
+      </div>
+
+      <div class="segmented-bar">
+        <button class="seg-btn active" data-filter="all">All <span class="seg-count" id="countAll">0</span></button>
+        <button class="seg-btn" data-filter="pending">Needs Action <span class="seg-count" id="countPending">0</span></button>
+        <button class="seg-btn" data-filter="edge">Sarcastic &amp; Mixed <span class="seg-count" id="countEdge">0</span></button>
+        <button class="seg-btn" data-filter="resolved">Resolved <span class="seg-count" id="countResolved">0</span></button>
+      </div>
+
+      <div id="queueCardGrid" class="queue-grid"></div>
+    </section>
+
+    <!-- ANALYZE & N8N -->
+    <section id="view-submit" class="view-section">
+      <div class="section-header">
+        <div>
+          <h1>Analyze &amp; Local n8n</h1>
+          <p class="section-sub">Run the 3-prompt Gemini pipeline directly or dispatch to your local n8n webhook.</p>
+        </div>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <h2 class="mb-16">Submit Customer Feedback</h2>
+          <form id="analyzeForm" class="form">
+            <div class="field">
+              <label for="fText">Feedback Text</label>
+              <textarea id="fText" rows="4" required placeholder="e.g., Oh awesome, my 2-day express order arrived 9 days late with a crushed box!"></textarea>
+            </div>
+            <div class="field-row-2">
+              <div class="field">
+                <label for="fCustomer">Customer Category</label>
+                <select id="fCustomer">
+                  <option value="First-Time Buyer">First-Time Buyer</option>
+                  <option value="Repeat Buyer">Repeat Buyer</option>
+                  <option value="VIP Member">VIP Member</option>
+                  <option value="Prime / Plus">Prime / Plus</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fProduct">Product or Service</label>
+                <select id="fProduct">
+                  <option value="Consumer Electronics">Consumer Electronics</option>
+                  <option value="Apparel & Footwear">Apparel &amp; Footwear</option>
+                  <option value="Express Delivery">Express Delivery</option>
+                  <option value="Checkout & Payments">Checkout &amp; Payments</option>
+                  <option value="Returns & Refunds">Returns &amp; Refunds</option>
+                  <option value="Home & Office Furniture">Home &amp; Office Furniture</option>
+                  <option value="Beauty & Personal Care">Beauty &amp; Personal Care</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row-3">
+              <div class="field">
+                <label for="fDate">Date</label>
+                <input type="date" id="fDate" value="2026-12-13" />
+              </div>
+              <div class="field">
+                <label for="fRating">Star Rating</label>
+                <select id="fRating">
+                  <option value="5">5 / 5</option>
+                  <option value="4">4 / 5</option>
+                  <option value="3" selected>3 / 5</option>
+                  <option value="2">2 / 5</option>
+                  <option value="1">1 / 5</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="fChannel">Channel</label>
+                <select id="fChannel">
+                  <option value="Online Form">Online Form</option>
+                  <option value="Email">Email</option>
+                  <option value="Product Review">Product Review</option>
+                </select>
+              </div>
+            </div>
+            <div class="btn-group">
+              <button type="submit" class="btn-primary">Analyze with Gemini</button>
+              <button type="button" class="btn-secondary" id="submitN8nBtn">Send via Local n8n</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="side-stack">
+          <div class="panel">
+            <h2 class="mb-12">Analysis Output</h2>
+            <div id="liveResultBox" class="empty-state">
+              Submit a feedback entry to view Sentiment, Complaint Classification, and Actionable Recommendations.
+            </div>
+          </div>
+          <div class="panel">
+            <h2 class="mb-12">Local n8n Configuration</h2>
+            <div class="kv-list">
+              <div class="kv-row"><span>Start n8n</span><code>npx n8n</code></div>
+              <div class="kv-row"><span>Workflow</span><code>n8n/ecommerce_feedback_workflow.json</code></div>
+              <div class="kv-row"><span>Webhook</span><code id="n8nUrlDisplay">http://localhost:5678/webhook/ecommerce-feedback</code></div>
+              <div class="kv-row"><span>Callback</span><code>http://localhost:8000/api/webhook/n8n</code></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEST SUITE -->
+    <section id="view-tests" class="view-section">
+      <div class="section-header">
+        <div>
+          <h1>5 Test Cases Verification</h1>
+          <p class="section-sub">Validates Clear, Sarcastic, Mixed, Unclear, and Bias/Slang edge cases.</p>
+        </div>
+        <button class="btn-primary" id="runTestsBtn">Run Test Suite</button>
+      </div>
+
+      <div id="testSummaryBar" class="summary-banner hidden"></div>
+      <div id="testResultsGrid" class="queue-grid">
+        <div class="panel empty-state">Click <strong>Run Test Suite</strong> to execute all 5 test cases.</div>
+      </div>
+    </section>
+
+    <!-- PROMPTS -->
+    <section id="view-prompts" class="view-section">
+      <div class="section-header">
+        <div>
+          <h1>Prompt Engineering &amp; Comparisons</h1>
+          <p class="section-sub">Baseline (V1) vs. Structured Sarcasm-Aware (V2) outputs across all 3 prompt stages.</p>
+        </div>
+      </div>
+      <div id="promptsContainer" class="prompts-list"></div>
+    </section>
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden">
+    <span class="toast-dot"></span>
+    <div>
+      <div class="toast-title" id="toastTitle">Updated</div>
+      <div class="toast-sub" id="toastSub">Saved</div>
+    </div>
+  </div>
+
+  <!-- Inspector Modal -->
+  <div id="detailModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Feedback Inspector</h3>
+        <button class="btn-ghost" id="closeModalBtn">Close</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

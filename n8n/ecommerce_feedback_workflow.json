@@ -1,0 +1,200 @@
+{
+  "name": "PulseCart - E-Commerce Feedback (Webhook + Google Forms + Gmail)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ecommerce-feedback",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-trigger",
+      "name": "Feedback Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [180, 160]
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [{ "mode": "everyMinute" }]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Form Responses 1",
+          "mode": "name"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "id": "google-forms-trigger",
+      "name": "Google Form (Sheets Trigger)",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [180, 340]
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [{ "mode": "everyMinute" }]
+        },
+        "filters": {
+          "q": "subject:feedback OR subject:review OR subject:complaint"
+          "q": "(subject:feedback OR subject:review OR subject:complaint) -subject:\"Customer Feedback Alert\""
+        },
+        "options": {}
+      },
+      "id": "gmail-trigger",
+      "name": "Gmail Customer Email Trigger",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.1,
+      "position": [180, 520]
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json;\nconst body = raw.body || raw;\n\n// Detect source: Webhook vs Google Form (Sheets) vs Gmail\nconst isGmail = Boolean(raw.snippet || raw.Subject || raw.From);\nconst isSheet = Boolean(raw['Feedback Text'] || raw['Timestamp']);\n\nconst feedback_text = body.feedback_text || raw['Feedback Text'] || raw.text || raw.snippet || raw.Subject || '';\nconst customer_category = body.customer_category || raw['Customer Category'] || (isGmail ? 'Email Customer' : 'First-Time Buyer');\nconst product_or_service = body.product_or_service || raw['Product or Service'] || (isGmail ? 'General Support' : 'Consumer Electronics');\nconst date = body.date || raw['Date'] || new Date().toISOString().slice(0, 10);\nconst rating = Number(body.rating || raw['Rating'] || 3);\nconst channel = body.channel || (isGmail ? 'Gmail' : isSheet ? 'Google Form' : 'n8n Webhook');\n\nreturn [{\n  json: {\n    feedback_text,\n    customer_category,\n    product_or_service,\n    date,\n    rating,\n    channel,\n    is_webhook: !isGmail && !isSheet\n  }\n}];"
+      },
+      "id": "normalize-input",
+      "name": "Validate 5 Input Fields",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [440, 340]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={{$env.GEMINI_API_KEY}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ ({ contents: [{ parts: [{ text: `Analyze this e-commerce feedback for sentiment (Positive, Negative, Neutral, Mixed, or Sarcastic), confidence (0-1), rating_mismatch (boolean), and 1-sentence reasoning. Input: Text=${$json.feedback_text}, Customer=${$json.customer_category}, Product=${$json.product_or_service}, Date=${$json.date}, Rating=${$json.rating}/5. Return ONLY JSON with keys: sentiment, confidence, rating_mismatch, reasoning.` }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json' } }) }}",
+        "options": {}
+      },
+      "id": "gemini-sentiment",
+      "name": "Prompt 1: Gemini Sentiment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 340]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={{$env.GEMINI_API_KEY}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ ({ contents: [{ parts: [{ text: `Classify complaint_category (Delivery & Logistics, Product Quality, Sizing & Fit, Packaging & Damage, Payment & Checkout, Returns & Refunds, Customer Support, Pricing & Value, or No Complaint / Praise), issue_tags (array of 1-3 short tags), severity (Low, Medium, High, or None), and 1-sentence issue_summary. Feedback: ${$('Validate 5 Input Fields').first().json.feedback_text}. Return ONLY JSON.` }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json' } }) }}",
+        "options": {}
+      },
+      "id": "gemini-complaint",
+      "name": "Prompt 2: Gemini Complaint",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [920, 340]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key={{$env.GEMINI_API_KEY}}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ ({ contents: [{ parts: [{ text: `Generate actionable e-commerce recommendations (array of 1-2 strings), owner_team, and needs_followup (boolean) for feedback: ${$('Validate 5 Input Fields').first().json.feedback_text}. Return ONLY JSON.` }] }], generationConfig: { temperature: 0.2, responseMimeType: 'application/json' } }) }}",
+        "options": {}
+      },
+      "id": "gemini-recommend",
+      "name": "Prompt 3: Gemini Recommendations",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1160, 340]
+    },
+    {
+      "parameters": {
+        "jsCode": "const base = $('Validate 5 Input Fields').first().json;\nconst parseGemini = (nodeName) => {\n  try {\n    const raw = $(nodeName).first().json.candidates[0].content.parts[0].text;\n    const parsed = JSON.parse(raw);\n    return Array.isArray(parsed) ? (parsed[0] || {}) : parsed;\n  } catch (e) {\n    return {};\n  }\n};\nconst s = parseGemini('Prompt 1: Gemini Sentiment');\nconst c = parseGemini('Prompt 2: Gemini Complaint');\nconst r = parseGemini('Prompt 3: Gemini Recommendations');\nreturn [{ json: { ...base, ...s, ...c, ...r } }];"
+      },
+      "id": "merge-results",
+      "name": "Merge 3 Prompt Outputs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1400, 340]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/api/webhook/n8n",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "push-dashboard",
+      "name": "Update Automated Dashboard",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1640, 240]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ Boolean($json.needs_followup) }}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "if-followup",
+      "name": "Needs Follow-up?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1640, 440]
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR_EMAIL@gmail.com",
+        "subject": "=Customer Feedback Alert: {{ $json.sentiment }} ({{ $json.complaint_category }})",
+        "message": "=<div style=\"font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;background:#ffffff;\"><div style=\"background:#111827;color:#ffffff;padding:18px 22px;\"><div style=\"font-size:12px;color:#9ca3af;text-transform:uppercase;letter-spacing:0.06em;\">PulseCart AI · Feedback Intelligence</div><div style=\"font-size:18px;font-weight:700;margin-top:4px;\">Urgent Customer Feedback Alert</div></div><div style=\"padding:20px 22px;color:#111827;font-size:14px;line-height:1.5;\"><div style=\"margin-bottom:14px;\"><span style=\"display:inline-block;padding:4px 10px;border-radius:999px;background:#f5f3ff;color:#5b21b6;font-weight:600;font-size:12px;\">{{ $json.sentiment }}</span> <span style=\"display:inline-block;padding:4px 10px;border-radius:999px;background:#fef2f2;color:#991b1b;font-weight:600;font-size:12px;margin-left:6px;\">{{ $json.severity }} Severity</span></div><table style=\"width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px;\"><tr><td style=\"padding:6px 0;color:#6b7280;width:130px;\">Channel</td><td style=\"padding:6px 0;font-weight:600;\">{{ $json.channel }}</td></tr><tr><td style=\"padding:6px 0;color:#6b7280;\">Customer</td><td style=\"padding:6px 0;font-weight:600;\">{{ $json.customer_category }}</td></tr><tr><td style=\"padding:6px 0;color:#6b7280;\">Product / Service</td><td style=\"padding:6px 0;font-weight:600;\">{{ $json.product_or_service }}</td></tr><tr><td style=\"padding:6px 0;color:#6b7280;\">Star Rating</td><td style=\"padding:6px 0;font-weight:600;\">{{ $json.rating }} / 5</td></tr><tr><td style=\"padding:6px 0;color:#6b7280;\">Category</td><td style=\"padding:6px 0;font-weight:600;\">{{ $json.complaint_category }}</td></tr><tr><td style=\"padding:6px 0;color:#6b7280;\">Owner Team</td><td style=\"padding:6px 0;font-weight:600;\">{{ $json.owner_team }}</td></tr></table><div style=\"background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:12px;margin-bottom:14px;\"><div style=\"font-size:11px;text-transform:uppercase;color:#6b7280;font-weight:600;margin-bottom:4px;\">Customer Feedback</div><div>\"{{ $json.feedback_text }}\"</div></div><div style=\"background:#ecfdf5;border:1px solid #a7f3d0;border-radius:8px;padding:12px;\"><div style=\"font-size:11px;text-transform:uppercase;color:#065f46;font-weight:600;margin-bottom:4px;\">AI Summary &amp; Recommendations</div><div style=\"margin-bottom:6px;\">{{ $json.issue_summary }}</div><div>{{ ($json.recommendations || []).join(' • ') }}</div></div></div></div>",
+        "options": {}
+      },
+      "id": "gmail-alert",
+      "name": "Send Gmail Escalation Alert",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1880, 440]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ ({ status: 'analyzed_and_synced', data: $('Merge 3 Prompt Outputs').first().json }) }}",
+        "options": {}
+      },
+      "id": "respond-webhook",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [1880, 240]
+    }
+  ],
+  "connections": {
+    "Feedback Webhook": { "main": [[{ "node": "Validate 5 Input Fields", "type": "main", "index": 0 }]] },
+    "Google Form (Sheets Trigger)": { "main": [[{ "node": "Validate 5 Input Fields", "type": "main", "index": 0 }]] },
+    "Gmail Customer Email Trigger": { "main": [[{ "node": "Validate 5 Input Fields", "type": "main", "index": 0 }]] },
+    "Validate 5 Input Fields": { "main": [[{ "node": "Prompt 1: Gemini Sentiment", "type": "main", "index": 0 }]] },
+    "Prompt 1: Gemini Sentiment": { "main": [[{ "node": "Prompt 2: Gemini Complaint", "type": "main", "index": 0 }]] },
+    "Prompt 2: Gemini Complaint": { "main": [[{ "node": "Prompt 3: Gemini Recommendations", "type": "main", "index": 0 }]] },
+    "Prompt 3: Gemini Recommendations": { "main": [[{ "node": "Merge 3 Prompt Outputs", "type": "main", "index": 0 }]] },
+    "Merge 3 Prompt Outputs": {
+      "main": [[
+        { "node": "Update Automated Dashboard", "type": "main", "index": 0 },
+        { "node": "Needs Follow-up?", "type": "main", "index": 0 }
+      ]]
+    },
+    "Update Automated Dashboard": { "main": [[{ "node": "Respond to Webhook", "type": "main", "index": 0 }]] },
+    "Needs Follow-up?": { "main": [[{ "node": "Send Gmail Escalation Alert", "type": "main", "index": 0 }], []] }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" }
+}

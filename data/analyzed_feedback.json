@@ -1,0 +1,458 @@
+[
+  {
+    "id": "FB-1016",
+    "feedback_text": "The jacket is good but delivery took so much time",
+    "customer_category": "First-Time Buyer",
+    "product_or_service": "Consumer Electronics",
+    "date": "2026-12-13",
+    "rating": 3,
+    "channel": "Online Form",
+    "sentiment": "Neutral",
+    "confidence": 0.78,
+    "rating_mismatch": false,
+    "reasoning": "Feedback is brief or neutral without strong positive or negative indicators.",
+    "complaint_category": "Delivery & Logistics",
+    "issue_tags": [
+      "late delivery"
+    ],
+    "severity": "Medium",
+    "issue_summary": "Customer reported delivery or packaging issues for Consumer Electronics.",
+    "recommendations": [
+      "Audit carrier SLA adherence and protective packaging standards for fragile/express items.",
+      "Trigger automated delay/damage apology credit for affected orders."
+    ],
+    "owner_team": "Logistics & Fulfillment",
+    "needs_followup": true,
+    "analysis_mode": "demo_fallback (gemini_error: URLError)",
+    "resolved": false,
+    "source": "Online Form"
+  },
+  {
+    "id": "N8N-1015",
+    "feedback_text": "Looks nice out of the box, but the zipper snagged on the second use. Returning it since it doesn't feel built to last",
+    "customer_category": "VIP Member",
+    "product_or_service": "Express Delivery",
+    "date": "12/14/2026",
+    "rating": 2,
+    "channel": "Google Form",
+    "source": "n8n Workflow",
+    "sentiment": "Negative",
+    "confidence": 0.95,
+    "rating_mismatch": false,
+    "reasoning": "The customer expresses dissatisfaction with the product's poor durability and defective zipper, which aligns well with the low 2/5 rating.",
+    "complaint_category": "Returns & Refunds",
+    "issue_tags": [
+      "zipper malfunction",
+      "poor durability",
+      "return"
+    ],
+    "severity": "Medium",
+    "issue_summary": "The customer is returning the item because the zipper snagged during the second use, indicating poor durability.",
+    "recommendations": [
+      "Investigate zipper supplier quality and reinforce stitching around the zipper track to prevent snagging.",
+      "Update product descriptions to be more transparent about durability or offer a repair warranty to retain dissatisfied customers."
+    ],
+    "owner_team": "Product Quality & Manufacturing",
+    "needs_followup": true,
+    "resolved": false,
+    "analysis_mode": "n8n_gemini_webhook"
+  },
+  {
+    "id": "N8N-1014",
+    "feedback_text": "Lowkey these ceramic coffee mugs are fire, zero chips and the matte finish hits different",
+    "customer_category": "First-Time Buyer",
+    "product_or_service": "Consumer Electronics",
+    "date": "12/14/2026",
+    "rating": 5,
+    "channel": "Google Form",
+    "source": "n8n Workflow",
+    "sentiment": "Positive",
+    "confidence": 0.95,
+    "rating_mismatch": false,
+    "reasoning": "The customer uses enthusiastic slang ('are fire', 'hits different') to praise the quality and finish of the mugs, which aligns perfectly with the 5-star rating.",
+    "complaint_category": "No Complaint / Praise",
+    "issue_tags": [
+      "Praise",
+      "Product Quality"
+    ],
+    "severity": "None",
+    "issue_summary": "The customer is extremely satisfied with the ceramic coffee mugs, praising their pristine condition upon arrival and the aesthetic matte finish.",
+    "recommendations": [],
+    "owner_team": "Marketing & Merchandising",
+    "needs_followup": false,
+    "resolved": false,
+    "analysis_mode": "n8n_gemini_webhook"
+  },
+  {
+    "id": "N8N-1013",
+    "feedback_text": "My promo code failed twice at checkout and charged my card full price, and support still hasn't replied to my ticket after 4 days",
+    "customer_category": "VIP Member",
+    "product_or_service": "Checkout & Payments",
+    "date": "12/14/2026",
+    "rating": 1,
+    "channel": "Google Form",
+    "source": "n8n Workflow",
+    "sentiment": "Negative",
+    "confidence": 0.99,
+    "rating_mismatch": false,
+    "reasoning": "The feedback details multiple frustrating checkout errors and unresponsive customer support, which strongly aligns with the 1/5 rating.",
+    "complaint_category": "Payment & Checkout",
+    "issue_tags": [
+      "promo code failure",
+      "unauthorized charge",
+      "poor support response"
+    ],
+    "severity": "High",
+    "issue_summary": "The customer was overcharged when a promo code failed during checkout, and customer support has not responded to their ticket for four days.",
+    "recommendations": [
+      "Fix the checkout promo code application bug immediately.",
+      "Implement an automated ticketing follow-up SLA alert for customer support."
+    ],
+    "owner_team": "Customer Support & Engineering",
+    "needs_followup": true,
+    "resolved": false,
+    "analysis_mode": "n8n_gemini_webhook"
+  },
+  {
+    "id": "FB-1001",
+    "feedback_text": "The ergonomic mesh office chair arrived two days early and assembly took less than 15 minutes. Super comfortable for 8-hour workdays!",
+    "customer_category": "VIP Member",
+    "product_or_service": "Home & Office Furniture",
+    "date": "2026-12-01",
+    "rating": 5,
+    "channel": "Product Review",
+    "sentiment": "Positive",
+    "confidence": 0.93,
+    "rating_mismatch": false,
+    "reasoning": "Feedback expresses satisfaction with product quality or delivery.",
+    "complaint_category": "No Complaint / Praise",
+    "issue_tags": [
+      "satisfied customer"
+    ],
+    "severity": "None",
+    "issue_summary": "Positive customer experience reported for Home & Office Furniture.",
+    "recommendations": [
+      "Invite customer to join referral/loyalty program.",
+      "Feature verified review on product page."
+    ],
+    "owner_team": "Customer Advocacy",
+    "needs_followup": false,
+    "analysis_mode": "demo_fallback (gemini_error: URLError)",
+    "resolved": true,
+    "source": "Product Review"
+  },
+  {
+    "id": "FB-1002",
+    "feedback_text": "Tried applying my holiday promo code at checkout three times and it kept charging full price. Support chat disconnected twice.",
+    "customer_category": "Repeat Buyer",
+    "product_or_service": "Checkout & Payments",
+    "date": "2026-12-02",
+    "rating": 1,
+    "channel": "Online Form",
+    "sentiment": "Negative",
+    "confidence": 0.91,
+    "rating_mismatch": false,
+    "reasoning": "Feedback reports unresolved product, checkout, or value dissatisfaction.",
+    "complaint_category": "Payment & Checkout",
+    "issue_tags": [
+      "promo code bug",
+      "support disconnect"
+    ],
+    "severity": "High",
+    "issue_summary": "Promo code failed at checkout and support chat disconnected.",
+    "recommendations": [
+      "Fix promo code validation in cart state prior to payment capture.",
+      "Issue proactive discount refund to the customer."
+    ],
+    "owner_team": "Checkout Engineering",
+    "needs_followup": true,
+    "analysis_mode": "demo_fallback (gemini_error: URLError)",
+    "resolved": false,
+    "source": "Online Form"
+  },
+  {
+    "id": "FB-1003",
+    "feedback_text": "The wireless earbuds sound crisp and battery lasts all day, but the charging case hinge feels flimsy and snapped after a week.",
+    "customer_category": "First-Time Buyer",
+    "product_or_service": "Consumer Electronics",
+    "date": "2026-12-03",
+    "rating": 3,
+    "channel": "Email",
+    "sentiment": "Mixed",
+    "confidence": 0.89,
+    "rating_mismatch": false,
+    "reasoning": "Feedback expresses clear praise alongside a specific product or packaging complaint.",
+    "complaint_category": "Product Quality",
+    "issue_tags": [
+      "hardware defect",
+      "flimsy hinge"
+    ],
+    "severity": "High",
+    "issue_summary": "Hardware component failed within one week despite good core performance.",
+    "recommendations": [
+      "Inspect supplier batch for hinge durability and reinforce QC sampling.",
+      "Offer hassle-free replacement unit to retain first-time buyer."
+    ],
+    "owner_team": "Product QA",
+    "needs_followup": true,
+    "analysis_mode": "demo_fallback (gemini_error: URLError)",
+    "resolved": false,
+    "source": "Email"
+  },
+  {
+    "id": "FB-1004",
+    "feedback_text": "Oh awesome, my 'express' 2-day order arrived 9 days late with a crushed box. Truly world-class logistics!",
+    "customer_category": "Prime / Plus",
+    "product_or_service": "Express Delivery",
+    "date": "2026-12-04",
+    "rating": 5,
+    "channel": "Product Review",
+    "sentiment": "Sarcastic",
+    "confidence": 0.94,
+    "rating_mismatch": true,
+    "reasoning": "Detected ironic praise paired with concrete logistics/packaging failures.",
+    "complaint_category": "Delivery & Logistics",
+    "issue_tags": [
+      "late delivery",
+      "crushed box"
+    ],
+    "severity": "High",
+    "issue_summary": "Customer reported delivery or packaging issues for Express Delivery.",
+    "recommendations": [
+      "Audit carrier SLA adherence and protective packaging standards for fragile/express items.",
+      "Trigger automated delay/damage apology credit for affected orders."
+    ],
+    "owner_team": "Logistics & Fulfillment",
+    "needs_followup": true,
+    "analysis_mode": "demo_fallback (gemini_error: URLError)",
+    "resolved": false,
+    "source": "Product Review"
+  },
+  {
+    "id": "FB-1005",
+    "feedback_text": "Running shoes look great and fit true to size, though the outer cardboard box was slightly dented in transit.",
+    "customer_category": "Repeat Buyer",
+    "product_or_service": "Apparel & Footwear",
+    "date": "2026-12-05",
+    "rating": 4,
+    "channel": "Product Review",
+    "sentiment": "Positive",
+    "confidence": 0.93,
+    "rating_mismatch": false,
+    "reasoning": "Feedback expresses satisfaction with product quality or delivery.",
+    "complaint_category": "Packaging & Damage",
+    "issue_tags": [
+      "crushed box",
+      "transit damage"
+    ],
+    "severity": "Medium",
+    "issue_summary": "Customer reported delivery or packaging issues for Apparel & Footwear.",
+    "recommendations": [
+      "Audit carrier SLA adherence and protective packaging standards for fragile/express items.",
+      "Trigger automated delay/damage apology credit for affected orders."
+    ],
+    "owner_team": "Logistics & Fulfillment",
+    "needs_followup": true,
+    "analysis_mode": "demo_fallback (gemini_error: URLError)",
+    "resolved": false,
+    "source": "Product Review"
+  },
+  {
+    "id": "FB-1006",
+    "feedback_text": "It is fine I guess. Does what it says.",
+    "customer_category": "First-Time Buyer",
+    "product_or_service": "Kitchen Appliances",
+    "date": "2026-12-06",
+    "rating": 3,
+    "channel": "Online Form",
+    "sentiment": "Positive",
+    "confidence": 0.93,
+    "rating_mismatch": false,
+    "reasoning": "Feedback expresses satisfaction with product quality or delivery.",
+    "complaint_category": "No Complaint / Praise",
+    "issue_tags": [
+      "satisfied customer"
+    ],
+    "severity": "None",
+    "issue_summary": "Positive customer experience reported for Kitchen Appliances.",
+    "recommendations": [
+      "Invite customer to join referral/loyalty program.",
+      "Feature verified review on product page."
+    ],
+    "owner_team": "Customer Advocacy",
+    "needs_followup": false,
+    "analysis_mode": "demo_fallback (gemini_error: URLError)",
+    "resolved": false,
+    "source": "Online Form"
+  },
+  {
+    "id": "FB-1007",
+    "feedback_text": "Returned a defective smart lamp 14 days ago and still haven't received my refund. Order status is stuck on 'Inspecting'.",
+    "customer_category": "VIP Member",
+    "product_or_service": "Returns & Refunds",
+    "date": "2026-12-07",
+    "rating": 1,
+    "channel": "Email",
+    "sentiment": "Negative",
+    "confidence": 0.91,
+    "rating_mismatch": false,
+    "reasoning": "Feedback reports unresolved product, checkout, or value dissatisfaction.",
+    "complaint_category": "Returns & Refunds",
+    "issue_tags": [
+      "delayed refund",
+      "stuck status"
+    ],
+    "severity": "High",
+    "issue_summary": "Return refund delayed beyond 14 days with status stuck on Inspecting.",
+    "recommendations": [
+      "Automate instant refund release once return carrier scan is confirmed.",
+      "Escalate overdue VIP return tickets after 5 business days."
+    ],
+    "owner_team": "Returns Operations",
+    "needs_followup": true,
+    "analysis_mode": "demo_fallback (gemini_error: URLError)",
+    "resolved": false,
+    "source": "Email"
+  },
+  {
+    "id": "FB-1008",
+    "feedback_text": "Jacket fabric is super warm and stitching is clean. Definitely buying another color!",
+    "customer_category": "Repeat Buyer",
+    "product_or_service": "Apparel & Footwear",
+    "date": "2026-12-08",
+    "rating": 5,
+    "channel": "Product Review",
+    "sentiment": "Positive",
+    "confidence": 0.93,
+    "rating_mismatch": false,
+    "reasoning": "Feedback expresses satisfaction with product quality or delivery.",
+    "complaint_category": "No Complaint / Praise",
+    "issue_tags": [
+      "satisfied customer"
+    ],
+    "severity": "None",
+    "issue_summary": "Positive customer experience reported for Apparel & Footwear.",
+    "recommendations": [
+      "Invite customer to join referral/loyalty program.",
+      "Feature verified review on product page."
+    ],
+    "owner_team": "Customer Advocacy",
+    "needs_followup": false,
+    "analysis_mode": "demo_fallback (gemini_error: URLError)",
+    "resolved": true,
+    "source": "Product Review"
+  },
+  {
+    "id": "FB-1009",
+    "feedback_text": "Order #8842 okayish, expected better for the price tbh.",
+    "customer_category": "First-Time Buyer",
+    "product_or_service": "Consumer Electronics",
+    "date": "2026-12-09",
+    "rating": 2,
+    "channel": "Online Form",
+    "sentiment": "Negative",
+    "confidence": 0.91,
+    "rating_mismatch": false,
+    "reasoning": "Feedback reports unresolved product, checkout, or value dissatisfaction.",
+    "complaint_category": "Pricing & Value",
+    "issue_tags": [
+      "unclear feedback",
+      "value mismatch"
+    ],
+    "severity": "Medium",
+    "issue_summary": "Vague dissatisfaction citing price-to-value expectations.",
+    "recommendations": [
+      "Send a 1-click follow-up survey to clarify which feature fell short.",
+      "Review product description clarity against price tier."
+    ],
+    "owner_team": "Product Marketing",
+    "needs_followup": true,
+    "analysis_mode": "demo_fallback (gemini_error: URLError)",
+    "resolved": false,
+    "source": "Online Form"
+  },
+  {
+    "id": "FB-1010",
+    "feedback_text": "Lowkey these ceramic mugs are sick, zero chips and the matte glaze hits different.",
+    "customer_category": "First-Time Buyer",
+    "product_or_service": "Home & Kitchen",
+    "date": "2026-12-10",
+    "rating": 5,
+    "channel": "Product Review",
+    "sentiment": "Positive",
+    "confidence": 0.93,
+    "rating_mismatch": false,
+    "reasoning": "Feedback expresses satisfaction with product quality or delivery.",
+    "complaint_category": "No Complaint / Praise",
+    "issue_tags": [
+      "satisfied customer"
+    ],
+    "severity": "None",
+    "issue_summary": "Positive customer experience reported for Home & Kitchen.",
+    "recommendations": [
+      "Invite customer to join referral/loyalty program.",
+      "Feature verified review on product page."
+    ],
+    "owner_team": "Customer Advocacy",
+    "needs_followup": false,
+    "analysis_mode": "demo_fallback (gemini_error: URLError)",
+    "resolved": true,
+    "source": "Product Review"
+  },
+  {
+    "id": "FB-1011",
+    "feedback_text": "Size M fits like an XS. Your size chart is completely inaccurate and return shipping shouldn't cost $8.",
+    "customer_category": "Repeat Buyer",
+    "product_or_service": "Apparel & Footwear",
+    "date": "2026-12-11",
+    "rating": 2,
+    "channel": "Email",
+    "sentiment": "Negative",
+    "confidence": 0.91,
+    "rating_mismatch": false,
+    "reasoning": "Feedback reports unresolved product, checkout, or value dissatisfaction.",
+    "complaint_category": "Delivery & Logistics",
+    "issue_tags": [
+      "delivery issue"
+    ],
+    "severity": "High",
+    "issue_summary": "Customer reported delivery or packaging issues for Apparel & Footwear.",
+    "recommendations": [
+      "Audit carrier SLA adherence and protective packaging standards for fragile/express items.",
+      "Trigger automated delay/damage apology credit for affected orders."
+    ],
+    "owner_team": "Logistics & Fulfillment",
+    "needs_followup": true,
+    "analysis_mode": "demo_fallback (gemini_error: URLError)",
+    "resolved": false,
+    "source": "Email"
+  },
+  {
+    "id": "FB-1012",
+    "feedback_text": "Fast shipping and polite courier, but the glass serum bottle leaked half its contents because there was no bubble wrap.",
+    "customer_category": "Prime / Plus",
+    "product_or_service": "Beauty & Personal Care",
+    "date": "2026-12-12",
+    "rating": 2,
+    "channel": "Online Form",
+    "sentiment": "Mixed",
+    "confidence": 0.89,
+    "rating_mismatch": false,
+    "reasoning": "Feedback expresses clear praise alongside a specific product or packaging complaint.",
+    "complaint_category": "Packaging & Damage",
+    "issue_tags": [
+      "leaked packaging"
+    ],
+    "severity": "High",
+    "issue_summary": "Customer reported delivery or packaging issues for Beauty & Personal Care.",
+    "recommendations": [
+      "Audit carrier SLA adherence and protective packaging standards for fragile/express items.",
+      "Trigger automated delay/damage apology credit for affected orders."
+    ],
+    "owner_team": "Logistics & Fulfillment",
+    "needs_followup": true,
+    "analysis_mode": "demo_fallback (gemini_error: URLError)",
+    "resolved": false,
+    "source": "Online Form"
+  }
+]

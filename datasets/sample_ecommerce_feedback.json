@@ -1,0 +1,110 @@
+[
+  {
+    "id": "FB-1001",
+    "feedback_text": "The ergonomic mesh office chair arrived two days early and assembly took less than 15 minutes. Super comfortable for 8-hour workdays!",
+    "customer_category": "VIP Member",
+    "product_or_service": "Home & Office Furniture",
+    "date": "2026-12-01",
+    "rating": 5,
+    "channel": "Product Review"
+  },
+  {
+    "id": "FB-1002",
+    "feedback_text": "Tried applying my holiday promo code at checkout three times and it kept charging full price. Support chat disconnected twice.",
+    "customer_category": "Repeat Buyer",
+    "product_or_service": "Checkout & Payments",
+    "date": "2026-12-02",
+    "rating": 1,
+    "channel": "Online Form"
+  },
+  {
+    "id": "FB-1003",
+    "feedback_text": "The wireless earbuds sound crisp and battery lasts all day, but the charging case hinge feels flimsy and snapped after a week.",
+    "customer_category": "First-Time Buyer",
+    "product_or_service": "Consumer Electronics",
+    "date": "2026-12-03",
+    "rating": 3,
+    "channel": "Email"
+  },
+  {
+    "id": "FB-1004",
+    "feedback_text": "Oh awesome, my 'express' 2-day order arrived 9 days late with a crushed box. Truly world-class logistics!",
+    "customer_category": "Prime / Plus",
+    "product_or_service": "Express Delivery",
+    "date": "2026-12-04",
+    "rating": 5,
+    "channel": "Product Review"
+  },
+  {
+    "id": "FB-1005",
+    "feedback_text": "Running shoes look great and fit true to size, though the outer cardboard box was slightly dented in transit.",
+    "customer_category": "Repeat Buyer",
+    "product_or_service": "Apparel & Footwear",
+    "date": "2026-12-05",
+    "rating": 4,
+    "channel": "Product Review"
+  },
+  {
+    "id": "FB-1006",
+    "feedback_text": "It is fine I guess. Does what it says.",
+    "customer_category": "First-Time Buyer",
+    "product_or_service": "Kitchen Appliances",
+    "date": "2026-12-06",
+    "rating": 3,
+    "channel": "Online Form"
+  },
+  {
+    "id": "FB-1007",
+    "feedback_text": "Returned a defective smart lamp 14 days ago and still haven't received my refund. Order status is stuck on 'Inspecting'.",
+    "customer_category": "VIP Member",
+    "product_or_service": "Returns & Refunds",
+    "date": "2026-12-07",
+    "rating": 1,
+    "channel": "Email"
+  },
+  {
+    "id": "FB-1008",
+    "feedback_text": "Jacket fabric is super warm and stitching is clean. Definitely buying another color!",
+    "customer_category": "Repeat Buyer",
+    "product_or_service": "Apparel & Footwear",
+    "date": "2026-12-08",
+    "rating": 5,
+    "channel": "Product Review"
+  },
+  {
+    "id": "FB-1009",
+    "feedback_text": "Order #8842 okayish, expected better for the price tbh.",
+    "customer_category": "First-Time Buyer",
+    "product_or_service": "Consumer Electronics",
+    "date": "2026-12-09",
+    "rating": 2,
+    "channel": "Online Form"
+  },
+  {
+    "id": "FB-1010",
+    "feedback_text": "Lowkey these ceramic mugs are sick, zero chips and the matte glaze hits different.",
+    "customer_category": "First-Time Buyer",
+    "product_or_service": "Home & Kitchen",
+    "date": "2026-12-10",
+    "rating": 5,
+    "channel": "Product Review"
+  },
+  {
+    "id": "FB-1011",
+    "feedback_text": "Size M fits like an XS. Your size chart is completely inaccurate and return shipping shouldn't cost $8.",
+    "customer_category": "Repeat Buyer",
+    "product_or_service": "Apparel & Footwear",
+    "date": "2026-12-11",
+    "rating": 2,
+    "channel": "Email"
+  },
+  {
+    "id": "FB-1012",
+    "feedback_text": "Fast shipping and polite courier, but the glass serum bottle leaked half its contents because there was no bubble wrap.",
+    "customer_category": "Prime / Plus",
+    "product_or_service": "Beauty & Personal Care",
+    "date": "2026-12-12",
+    "rating": 2,
+    "channel": "Online Form"
+  }
+]
