@@ -1,38 +1,37 @@
 # Demo narration
 
-## 01 / Dashboard overview
+## 01 / Live Render dashboard
 
-PulseCart organizes customer feedback into sentiment, recurring issues and follow-up actions. This dashboard starts with twelve sample reviews. The figures are calculated from the saved records.
+This is PulseCart on Render. The overview summarizes the current feedback records, average rating, sentiment distribution and open actions.
 
-## 02 / Enter feedback
+## 02 / Feedback intake
 
-In Analyze Feedback, enter the comment, customer category, product, date and rating. The channel records where the feedback came from.
+The form accepts feedback text, customer category, product, date, star rating and channel. This example illustrates a mixed review with praise and a durability concern.
 
-## 03 / Review the analysis
+## 03 / Saved webhook result
 
-The app returns a sentiment, an issue category, a summary and a suggested action. This recording uses offline rules because the Gemini connection was unavailable. With a working API key and network, the same screen uses the three Gemini prompts.
+The inspector opens a saved n8n webhook record. It shows the sentiment, reasoning, category and recommendations alongside the original review. This is a stored result, not a new model request.
 
-## 04 / Dashboard updates
+## 04 / Follow-up queue
 
-The new analysis is saved and the dashboard updates automatically. The total increases to thirteen. The charts and action queue are generated from the stored feedback.
+The queue brings individual records together for review. Search by feedback, product or category, and inspect the suggested action before deciding what to do.
 
-## 05 / Follow-up queue
+## 05 / Prompt engineering
 
-The queue lets a reviewer inspect individual comments, search records, and mark follow-up actions resolved. The original feedback remains available for review.
+The prompt lab compares baseline and structured instructions for the three stages: sentiment, complaint classification and recommendation generation.
 
-## 06 / Prompt comparisons
+## 06 / Verification cases
 
-The Prompt Lab compares a simple baseline with structured instructions for sentiment, complaint classification, and recommendations. These comparisons are illustrative examples. The report contains the full prompt templates.
+The verification section covers five examples, including sarcasm, mixed sentiment and unclear wording. The report documents expected labels and classification results.
 
-## 07 / Verify five cases
+## 07 / Dashboard insights
 
-The test suite checks five examples: clear praise, sarcasm, mixed sentiment, ambiguous wording and slang. Here the results are from the offline classifier. The saved validation file also compares the expected and actual issue categories.
+The dashboard groups records into sentiment and complaint categories. Priority recommendations point reviewers toward issues that may need attention.
 
 ## 08 / Local n8n workflow
 
-The local n eight n workflow accepts a webhook, validates the fields, calls the app analysis endpoint and returns the result. We verified that a synthetic submission reached the dashboard using offline analysis.
+The included n8n workflow can be imported locally. The workflow receives feedback through a webhook, passes it to the application and returns the analysis. The public dashboard does not host the local n8n service.
 
-## 09 / Workflow and conclusion
+## 09 / Workflow summary
 
-The workflow starts with feedback, passes through sentiment, classification and recommendation prompts, then saves the analysis to the dashboard. The optional n8n webhook can trigger the same pipeline. Review uncertain results before acting on them.
-
+The workflow moves from feedback intake through sentiment analysis, complaint classification and recommendations to the dashboard. Review uncertain results before acting on them.

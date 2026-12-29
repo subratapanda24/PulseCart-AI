@@ -46,7 +46,7 @@ Open `http://localhost:8000`. Without a key, the app uses offline rules. For loc
 | Workflow diagram and n8n export | `docs/Workflow_Diagram.png`, `n8n/` |
 | Final report and demo video | `submission/Final_Report.pdf`, `submission/Demo_Video.mp4` |
 
-The included report and video document the local prototype and offline results. The local n8n webhook was verified with offline analysis. Live Gemini connectivity was not verified in the preparation environment. See [verification notes](docs/Verification_Notes.md).
+The revised video shows the public Render dashboard and a saved n8n webhook record. The report documents the original local verification. The local n8n webhook was verified with offline analysis. See [verification notes](docs/Verification_Notes.md).
 
 ## ZIP submission
 

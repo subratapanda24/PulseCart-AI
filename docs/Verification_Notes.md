@@ -18,4 +18,4 @@ Live requests using the existing project configuration were attempted. DNS resol
 
 ## Video
 
-The narrated video uses screenshots captured from the local app and n8n editor. The narration is synthesized. The walkthrough shows offline analysis and the verified local workflow.
+The revised narrated walkthrough uses screenshots of the public Render dashboard and a saved n8n webhook record, plus the local n8n editor screenshot. A fresh Gemini request from Render returned HTTP 503 during capture, so the video does not claim a newly verified live model response.
