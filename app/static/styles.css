@@ -660,3 +660,7 @@ h2 { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
   .metrics-strip { grid-template-columns: repeat(2, 1fr); }
   .overview-grid, .queue-grid, .split-grid, .compare-grid { grid-template-columns: 1fr; }
 }
+.hosted #resetDataBtn,
+.hosted #submitN8nBtn,
+.hosted .local-n8n-panel,
+.hosted [data-resolve] { display: none; }

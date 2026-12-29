@@ -1,3 +1,7 @@
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
 let dashboardData = null;
 let currentFilter = 'all';
 
@@ -27,15 +31,16 @@ function switchView(viewName) {
 
 function openModal(item) {
   document.getElementById('modalTitle').textContent = `${item.id} · ${item.product_or_service}`;
-  const recs = (item.recommendations || []).map((r) => `<li>${r}</li>`).join('');
+  const recs = (item.recommendations || []).map((r) => `<li>${esc(r)}</li>`).join('');
   document.getElementById('modalBody').innerHTML = `
-    <div class="q-meta">${item.customer_category} · ${item.date} · Rating ${item.rating}/5</div>
-    <div><span class="badge badge-${item.sentiment}">${item.sentiment}</span> <span class="q-meta">(${Math.round((item.confidence || 0.9) * 100)}% confidence${item.rating_mismatch ? ', rating mismatch' : ''})</span></div>
-    <div class="compare-cell">"${item.feedback_text}"</div>
-    <div><strong>Reasoning:</strong> ${item.reasoning || 'N/A'}</div>
-    <div><strong>Category:</strong> ${item.complaint_category} · <strong>Severity:</strong> ${item.severity}</div>
-    <div><strong>Recommendations (${item.owner_team || 'CX'}):</strong><ul style="padding-left:18px;margin-top:4px;">${recs}</ul></div>
-    <div class="q-meta">Pipeline: ${item.analysis_mode || 'gemini'}</div>
+    <div class="q-meta">${esc(item.customer_category)} · ${esc(item.date)} · Rating ${esc(item.rating)}/5</div>
+    <div><span class="badge badge-${esc(item.sentiment)}">${esc(item.sentiment)}</span> <span class="q-meta">(${item.analysis_mode?.startsWith('demo_fallback') ? 'Offline rules' : esc(Math.round((item.confidence ?? 0) * 100)) + '% confidence'}${esc(item.rating_mismatch ? ', rating mismatch' : '')})</span></div>
+    <div class="compare-cell">"${esc(item.feedback_text)}"</div>
+    <div><strong>Reasoning:</strong> ${esc(item.reasoning || 'N/A')}</div>
+    <div><strong>Category:</strong> ${esc(item.complaint_category)} · <strong>Severity:</strong> ${esc(item.severity)}</div>
+    <div><strong>Recommendations (${esc(item.owner_team || 'CX')}):</strong><ul style="padding-left:18px;margin-top:4px;">${recs}</ul></div>
+    <div class="q-meta">Pipeline: ${esc(item.analysis_mode || 'gemini')}</div>
+    ${item.analysis_notice ? `<div class="q-meta">${esc(item.analysis_notice)}</div>` : ''}
   `;
   document.getElementById('detailModal').classList.remove('hidden');
 }
@@ -49,6 +54,14 @@ async function fetchDashboard() {
 
 function renderOverview() {
   const { kpis, breakdowns, items, config } = dashboardData;
+  document.body.classList.toggle('hosted', config.production);
+  document.getElementById('hostedNotice').classList.toggle('hidden', !config.production);
+  if (config.production) {
+    document.querySelector('[data-view="submit"]').textContent = 'Analyze';
+    document.getElementById('view-submit').querySelector('h1').textContent = 'Analyze Feedback';
+    document.getElementById('view-submit').querySelector('.section-sub').textContent = 'Submit a synthetic comment to update the dashboard.';
+    document.getElementById('runTestsBtn').textContent = 'View recorded results';
+  }
   document.getElementById('kpiTotal').textContent = kpis.total_feedback;
   document.getElementById('kpiScore').textContent = kpis.sentiment_score;
   document.getElementById('kpiRating').textContent = kpis.avg_rating;
@@ -60,7 +73,7 @@ function renderOverview() {
   const modeText = document.getElementById('geminiModeText');
   if (config.gemini_configured) {
     badge.classList.add('live');
-    modeText.textContent = 'Gemini Live';
+    modeText.textContent = 'API configured';
   } else {
     badge.classList.remove('live');
     modeText.textContent = 'Demo Mode';
@@ -75,7 +88,7 @@ function renderOverview() {
     .filter(([, c]) => c > 0)
     .map(([name, c]) => {
       const len = (c / total) * circ;
-      const circle = `<circle cx="62" cy="62" r="${r}" fill="none" stroke="${COLORS[name]}" stroke-width="16" stroke-dasharray="${len} ${circ - len}" stroke-dashoffset="${-offset}" transform="rotate(-90 62 62)" />`;
+      const circle = `<circle cx="62" cy="62" r="${esc(r)}" fill="none" stroke="${esc(COLORS[name])}" stroke-width="16" stroke-dasharray="${esc(len)} ${esc(circ - len)}" stroke-dashoffset="${esc(-offset)}" transform="rotate(-90 62 62)" />`;
       offset += len;
       return circle;
     })
@@ -83,17 +96,17 @@ function renderOverview() {
 
   document.getElementById('sentimentDonut').innerHTML = `
     <svg width="124" height="124" viewBox="0 0 124 124">
-      <circle cx="62" cy="62" r="${r}" fill="none" stroke="#f1f5f9" stroke-width="16" />
+      <circle cx="62" cy="62" r="${esc(r)}" fill="none" stroke="#f1f5f9" stroke-width="16" />
       ${segs}
     </svg>
-    <div class="donut-center"><strong>${kpis.total_feedback}</strong><span>Total</span></div>
+    <div class="donut-center"><strong>${esc(kpis.total_feedback)}</strong><span>Total</span></div>
   `;
 
   document.getElementById('sentimentDistList').innerHTML = Object.entries(breakdowns.sentiments)
     .map(([name, c]) => `
       <div class="dist-row">
-        <span class="dist-left"><span class="dist-swatch" style="background:${COLORS[name]};"></span>${name}</span>
-        <span>${c} <span class="q-meta">(${Math.round((c / total) * 100)}%)</span></span>
+        <span class="dist-left"><span class="dist-swatch" style="background:${esc(COLORS[name])};"></span>${esc(name)}</span>
+        <span>${esc(c)} <span class="q-meta">(${esc(Math.round((c / total) * 100))}%)</span></span>
       </div>
     `)
     .join('');
@@ -103,8 +116,8 @@ function renderOverview() {
   document.getElementById('complaintBarList').innerHTML = topComplaints
     .map(([cat, count]) => `
       <div>
-        <div class="bar-row-head"><span>${cat}</span><span>${count}</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width:${Math.round((count / maxC) * 100)}%"></div></div>
+        <div class="bar-row-head"><span>${esc(cat)}</span><span>${esc(count)}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${esc(Math.round((count / maxC) * 100))}%"></div></div>
       </div>
     `)
     .join('');
@@ -113,12 +126,12 @@ function renderOverview() {
   tbody.innerHTML = items
     .slice(0, 7)
     .map((it) => `
-      <tr data-row-id="${it.id}">
-        <td class="cell-id">${it.id}</td>
-        <td><strong>${it.product_or_service}</strong><div class="q-meta">${it.customer_category}<span class="channel-pill">${it.channel || it.source || 'Review'}</span></div></td>
-        <td><div class="cell-truncate">${it.feedback_text}</div></td>
-        <td><span class="badge badge-${it.sentiment}">${it.sentiment}</span></td>
-        <td class="star-rating">★ ${it.rating}/5</td>
+      <tr data-row-id="${esc(it.id)}">
+        <td class="cell-id">${esc(it.id)}</td>
+        <td><strong>${esc(it.product_or_service)}</strong><div class="q-meta">${esc(it.customer_category)}<span class="channel-pill">${esc(it.channel || it.source || 'Review')}</span></div></td>
+        <td><div class="cell-truncate">${esc(it.feedback_text)}</div></td>
+        <td><span class="badge badge-${esc(it.sentiment)}">${esc(it.sentiment)}</span></td>
+        <td class="star-rating">★ ${esc(it.rating)}/5</td>
       </tr>
     `)
     .join('');
@@ -135,9 +148,9 @@ function renderOverview() {
     const openRecs = items.filter((i) => !i.resolved && i.recommendations && i.recommendations.length).slice(0, 3);
     recList.innerHTML = openRecs.length
       ? openRecs.map((it) => `
-          <div class="rec-item" data-rec-id="${it.id}">
-            <div class="rec-owner">${it.owner_team || 'Customer Experience'} · ${it.id}</div>
-            <div class="rec-text">${it.recommendations[0]}</div>
+          <div class="rec-item" data-rec-id="${esc(it.id)}">
+            <div class="rec-owner">${esc(it.owner_team || 'Customer Experience')} · ${esc(it.id)}</div>
+            <div class="rec-text">${esc(it.recommendations[0])}</div>
           </div>
         `).join('')
       : '<div class="empty-state">All open recommendations resolved.</div>';
@@ -175,17 +188,17 @@ function renderQueue() {
       <div class="q-card">
         <div class="q-top">
           <div>
-            <div class="q-title">${it.product_or_service}</div>
-            <div class="q-meta">${it.id} · ${it.customer_category} · ${it.date} · ${it.rating}/5</div>
+            <div class="q-title">${esc(it.product_or_service)}</div>
+            <div class="q-meta">${esc(it.id)} · ${esc(it.customer_category)} · ${esc(it.date)} · ${esc(it.rating)}/5</div>
           </div>
-          <span class="badge badge-${it.sentiment}">${it.sentiment}</span>
+          <span class="badge badge-${esc(it.sentiment)}">${esc(it.sentiment)}</span>
         </div>
-        <div class="q-text">${it.feedback_text}</div>
-        <div class="q-meta">Category: ${it.complaint_category} · Owner: ${it.owner_team || 'CX'}</div>
+        <div class="q-text">${esc(it.feedback_text)}</div>
+        <div class="q-meta">Category: ${esc(it.complaint_category)} · Owner: ${esc(it.owner_team || 'CX')}</div>
         <div class="q-foot">
-          <button class="btn-secondary" style="flex:1;" data-detail="${it.id}">Inspect</button>
-          <button class="btn-primary" style="flex:1;${it.resolved ? 'background:#ecfdf5;color:#065f46;border-color:#a7f3d0;' : ''}" data-resolve="${it.id}">
-            ${it.resolved ? 'Resolved' : 'Mark Resolved'}
+          <button class="btn-secondary" style="flex:1;" data-detail="${esc(it.id)}">Inspect</button>
+          <button class="btn-primary" style="flex:1;${esc(it.resolved ? 'background:#ecfdf5;color:#065f46;border-color:#a7f3d0;' : '')}" data-resolve="${esc(it.id)}">
+            ${esc(it.resolved ? 'Resolved' : 'Mark Resolved')}
           </button>
         </div>
       </div>
@@ -231,12 +244,12 @@ async function submitFeedback(viaN8n) {
   });
   const data = await res.json();
   if (!res.ok) {
-    box.innerHTML = `<strong>Error:</strong> ${data.error || 'Request failed'}`;
+    box.innerHTML = `<strong>Error:</strong> ${esc(data.error || 'Request failed')}`;
     return;
   }
 
   if (viaN8n) {
-    box.innerHTML = `<strong>Sent to local n8n webhook</strong><pre style="margin-top:8px;white-space:pre-wrap;font-size:12px;">${JSON.stringify(data.n8n_response, null, 2)}</pre>`;
+    box.innerHTML = `<strong>Sent to local n8n webhook</strong><pre style="margin-top:8px;white-space:pre-wrap;font-size:12px;">${esc(JSON.stringify(data.n8n_response, null, 2))}</pre>`;
     showToast('Sent to n8n', 'Workflow triggered');
     setTimeout(fetchDashboard, 1200);
     return;
@@ -245,11 +258,12 @@ async function submitFeedback(viaN8n) {
   const it = data.item;
   box.innerHTML = `
     <div style="color:#111827;">
-      <div><span class="badge badge-${it.sentiment}">${it.sentiment}</span> <span class="q-meta">${Math.round(it.confidence * 100)}% confidence</span></div>
-      <div style="margin-top:8px;"><strong>Category:</strong> ${it.complaint_category} (${it.severity})</div>
-      <div style="margin-top:4px;"><strong>Summary:</strong> ${it.issue_summary}</div>
-      <div style="margin-top:4px;"><strong>Recommendations (${it.owner_team}):</strong> ${(it.recommendations || []).join(' | ')}</div>
-      <div class="q-meta" style="margin-top:6px;">Mode: ${it.analysis_mode}</div>
+      <div><span class="badge badge-${esc(it.sentiment)}">${esc(it.sentiment)}</span> <span class="q-meta">${it.analysis_mode?.startsWith('demo_fallback') ? 'Offline rules' : esc(Math.round(it.confidence * 100)) + '% confidence'}</span></div>
+      <div style="margin-top:8px;"><strong>Category:</strong> ${esc(it.complaint_category)} (${esc(it.severity)})</div>
+      <div style="margin-top:4px;"><strong>Summary:</strong> ${esc(it.issue_summary)}</div>
+      <div style="margin-top:4px;"><strong>Recommendations (${esc(it.owner_team)}):</strong> ${esc((it.recommendations || []).join(' | '))}</div>
+      <div class="q-meta" style="margin-top:6px;">Mode: ${esc(it.analysis_mode)}</div>
+      ${it.analysis_notice ? `<div class="q-meta">${esc(it.analysis_notice)}</div>` : ''}
     </div>
   `;
   showToast('Analysis complete', `Added ${it.id}`);
@@ -267,12 +281,13 @@ async function runFiveTestCases() {
     .map((tc) => `
       <div class="q-card">
         <div class="q-top">
-          <div class="q-title">${tc.test_case_id}: ${tc.category}</div>
-          <span class="badge ${tc.passed ? 'badge-Positive' : 'badge-Negative'}">${tc.passed ? 'PASS' : 'FAIL'}</span>
+          <div class="q-title">${esc(tc.test_case_id)}: ${esc(tc.category)}</div>
+          <span class="badge ${esc(tc.passed ? 'badge-Positive' : 'badge-Negative')}">${esc(tc.passed ? 'PASS' : 'FAIL')}</span>
         </div>
-        <div class="q-text">${tc.feedback_text}</div>
-        <div class="q-meta">Expected: <strong>${tc.expected_sentiment}</strong> · Predicted: <strong>${tc.predicted_sentiment}</strong></div>
-        <div class="q-meta">${tc.reasoning}</div>
+        <div class="q-text">${esc(tc.feedback_text)}</div>
+        <div class="q-meta">Expected: <strong>${esc(tc.expected_sentiment)}</strong> · Predicted: <strong>${esc(tc.predicted_sentiment)}</strong></div>
+        <div class="q-meta">Category: ${esc(tc.expected_complaint_category)} · Predicted: ${esc(tc.predicted_category)}</div>
+        <div class="q-meta">${esc(tc.reasoning)}</div>
       </div>
     `)
     .join('');
@@ -284,16 +299,16 @@ async function loadPrompts() {
   document.getElementById('promptsContainer').innerHTML = data.prompts
     .map((p) => `
       <div class="panel">
-        <h2>${p.name}</h2>
-        <p class="panel-sub" style="margin-top:4px;">Sample: ${p.sample_input}</p>
+        <h2>${esc(p.name)}</h2>
+        <p class="panel-sub" style="margin-top:4px;">Sample: ${esc(p.sample_input)}</p>
         <div class="compare-grid">
           <div class="compare-cell">
             <strong>V1 Baseline</strong>
-            <p style="margin-top:4px;">${p.v1_output}</p>
+            <p style="margin-top:4px;">${esc(p.v1_output)}</p>
           </div>
           <div class="compare-cell" style="background:#ecfdf5;border-color:#a7f3d0;">
             <strong>V2 Structured</strong>
-            <p style="margin-top:4px;">${p.v2_output}</p>
+            <p style="margin-top:4px;">${esc(p.v2_output)}</p>
           </div>
         </div>
       </div>
@@ -302,6 +317,8 @@ async function loadPrompts() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  const today = new Date();
+  document.getElementById('fDate').value = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   document.querySelectorAll('[data-view]').forEach((el) => {
     el.addEventListener('click', () => switchView(el.dataset.view));
   });

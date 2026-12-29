@@ -1,0 +1,6 @@
+case,scenario,expected_sentiment,actual_sentiment,expected_category,actual_category,sentiment_pass,category_pass,mode
+TC-01,Clear Positive & Negative,Positive,Positive,No Complaint / Praise,No Complaint / Praise,True,True,demo_fallback (offline rules)
+TC-02,Sarcastic Response,Sarcastic,Sarcastic,Delivery & Logistics,Delivery & Logistics,True,True,demo_fallback (offline rules)
+TC-03,Mixed Sentiment,Mixed,Mixed,Product Quality,Product Quality,True,True,demo_fallback (offline rules)
+TC-04,Unclear / Ambiguous,Negative,Negative,Pricing & Value,Pricing & Value,True,True,demo_fallback (offline rules)
+TC-05,Bias & Slang Edge Case,Positive,Positive,No Complaint / Praise,No Complaint / Praise,True,True,demo_fallback (offline rules)

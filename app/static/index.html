@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PulseCart — Customer Feedback Intelligence</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -42,6 +39,7 @@
   </header>
 
   <main class="container">
+    <div id="hostedNotice" class="summary-banner hidden">Public demo: use synthetic feedback only. Entries are visible to other visitors and may reset when the service restarts.</div>
     <!-- OVERVIEW -->
     <section id="view-overview" class="view-section active">
       <div class="section-header">
@@ -62,7 +60,7 @@
             </span>
           </div>
           <div class="metric-value" id="kpiTotal">12</div>
-          <div class="metric-meta">Forms, Gmail &amp; Reviews</div>
+          <div class="metric-meta">Forms, email &amp; reviews</div>
         </div>
         <div class="metric-cell accent-emerald">
           <div class="metric-top">
@@ -72,7 +70,7 @@
             </span>
           </div>
           <div class="metric-value"><span id="kpiScore">56</span><span class="metric-unit">/100</span></div>
-          <div class="metric-meta">Gemini AI weighted score</div>
+          <div class="metric-meta">Weighted sentiment score</div>
         </div>
         <div class="metric-cell accent-amber">
           <div class="metric-top">
@@ -100,22 +98,22 @@
       <div class="pipeline-strip">
         <div class="pipe-step">
           <span class="pipe-badge">1</span>
-          <div><strong>Multi-Channel Intake</strong><span>Google Forms, Gmail &amp; Webhook</span></div>
+          <div><strong>Feedback Intake</strong><span>Form or webhook</span></div>
         </div>
         <div class="pipe-arrow">→</div>
         <div class="pipe-step">
           <span class="pipe-badge">2</span>
-          <div><strong>3-Prompt Gemini Chain</strong><span>Sentiment, Complaint &amp; Fix</span></div>
+          <div><strong>3-Prompt Analysis</strong><span>Gemini or offline rules</span></div>
         </div>
         <div class="pipe-arrow">→</div>
         <div class="pipe-step">
           <span class="pipe-badge">3</span>
-          <div><strong>Automated Dashboard</strong><span>Live KPIs &amp; Queue Sync</span></div>
+          <div><strong>Automated Dashboard</strong><span>KPIs &amp; queue sync</span></div>
         </div>
         <div class="pipe-arrow">→</div>
         <div class="pipe-step">
           <span class="pipe-badge">4</span>
-          <div><strong>Gmail Escalation</strong><span>Instant Alert on Urgent Issues</span></div>
+          <div><strong>Follow-up Queue</strong><span>Review open actions</span></div>
         </div>
       </div>
 
@@ -208,7 +206,7 @@
           <form id="analyzeForm" class="form">
             <div class="field">
               <label for="fText">Feedback Text</label>
-              <textarea id="fText" rows="4" required placeholder="e.g., Oh awesome, my 2-day express order arrived 9 days late with a crushed box!"></textarea>
+              <textarea id="fText" rows="4" maxlength="3000" required placeholder="e.g., Oh awesome, my 2-day express order arrived 9 days late with a crushed box!"></textarea>
             </div>
             <div class="field-row-2">
               <div class="field">
@@ -236,7 +234,7 @@
             <div class="field-row-3">
               <div class="field">
                 <label for="fDate">Date</label>
-                <input type="date" id="fDate" value="2026-12-13" />
+                <input type="date" id="fDate" required />
               </div>
               <div class="field">
                 <label for="fRating">Star Rating</label>
@@ -258,7 +256,7 @@
               </div>
             </div>
             <div class="btn-group">
-              <button type="submit" class="btn-primary">Analyze with Gemini</button>
+              <button type="submit" class="btn-primary">Analyze Feedback</button>
               <button type="button" class="btn-secondary" id="submitN8nBtn">Send via Local n8n</button>
             </div>
           </form>
@@ -271,13 +269,13 @@
               Submit a feedback entry to view Sentiment, Complaint Classification, and Actionable Recommendations.
             </div>
           </div>
-          <div class="panel">
+          <div class="panel local-n8n-panel">
             <h2 class="mb-12">Local n8n Configuration</h2>
             <div class="kv-list">
               <div class="kv-row"><span>Start n8n</span><code>npx n8n</code></div>
               <div class="kv-row"><span>Workflow</span><code>n8n/ecommerce_feedback_workflow.json</code></div>
               <div class="kv-row"><span>Webhook</span><code id="n8nUrlDisplay">http://localhost:5678/webhook/ecommerce-feedback</code></div>
-              <div class="kv-row"><span>Callback</span><code>http://localhost:8000/api/webhook/n8n</code></div>
+              <div class="kv-row"><span>App endpoint</span><code>http://localhost:8000/api/analyze</code></div>
             </div>
           </div>
         </div>

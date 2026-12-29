@@ -1,13 +1,17 @@
-# System Architecture & n8n Workflow Diagram
+# Workflow diagram
 
 ```mermaid
 flowchart LR
-    A["Online Form / Email / Review"] --> B["n8n Webhook Trigger\n(/webhook/ecommerce-feedback)"]
-    B --> C["Validate 5 Fields\n(Text, Category, Product, Date, Rating)"]
-    C --> D["Prompt 1: Gemini 2.5 Flash\nSentiment & Mismatch Detection"]
-    D --> E["Prompt 2: Gemini 2.5 Flash\nComplaint Category & Tags"]
-    E --> F["Prompt 3: Gemini 2.5 Flash\nActionable Recommendations"]
-    F --> G["Merge Structured JSON"]
-    G --> H["POST /api/webhook/n8n\nPulseCart Automated Dashboard"]
-    H --> I["Live KPIs, Waveform, Queue & PDF Report"]
+  A[Feedback form or webhook] --> B[Validate feedback]
+  B --> C[App analysis endpoint]
+  C --> D[Sentiment prompt]
+  D --> E[Complaint classification prompt]
+  E --> F[Recommendation prompt]
+  F --> G[Save analysis]
+  G --> H[Dashboard refresh]
+  A --> N[n8n webhook]
+  N --> B
+  N --> C
 ```
+
+The app uses Gemini when configured and reachable. Otherwise it labels results as offline rules. The n8n webhook is an optional entry point to the same app pipeline.

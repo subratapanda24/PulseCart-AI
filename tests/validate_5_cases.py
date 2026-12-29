@@ -18,14 +18,17 @@ def main():
     print("=" * 72)
     for tc in cases:
         res = analyze_feedback(tc)
-        ok = res.get("sentiment") == tc.get("expected_sentiment")
+        sentiment_ok = res.get("sentiment") == tc.get("expected_sentiment")
+        category_ok = res.get("complaint_category") == tc.get("expected_complaint_category")
+        ok = sentiment_ok and category_ok
         if ok:
             passed += 1
         status = "PASS" if ok else "FAIL"
         print(
             f"[{status}] {tc['test_case_id']} ({tc['category']}): "
             f"Expected={tc['expected_sentiment']} | Predicted={res.get('sentiment')} | "
-            f"Category={res.get('complaint_category')} | Mode={res.get('analysis_mode')}"
+            f"Category={tc.get('expected_complaint_category')} / {res.get('complaint_category')} | "
+            f"Sentiment match={sentiment_ok} | Category match={category_ok} | Mode={res.get('analysis_mode')}"
         )
     print("-" * 72)
     print(f"Total Passed: {passed}/{len(cases)} ({round(passed / len(cases) * 100, 1)}%)")

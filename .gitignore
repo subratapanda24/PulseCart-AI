@@ -1,1 +1,12 @@
 .env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+venv/
+*.tmp
+.local-build/
+/Case_Study_41_Submission/
+/*.zip

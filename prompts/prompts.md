@@ -1,6 +1,6 @@
 # Prompt Engineering & Output Comparisons (Case Study 41)
 
-This document details the **three engineered prompts** used in our E-Commerce Customer Feedback & Sentiment Analysis System, along with **v1 (baseline)** vs **v2 (production)** output comparisons and bias/error analysis.
+This document describes the three engineered prompts and illustrative V1/V2 output comparisons. These examples are not measured live model responses. See `Prompt_Comparisons.md` for the full templates and recorded offline outputs, and `../data/verification_results.csv` for the five case results.
 
 ---
 
