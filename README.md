@@ -1,53 +1,58 @@
-# PulseCart AI — Case Study 41
+# PulseCart AI
 
-Customer feedback and sentiment analysis prototype for AI and Prompt Engineering, ITM Skills University.
+PulseCart AI is a customer feedback intelligence dashboard that turns reviews into sentiment labels, complaint categories and actionable recommendations. It combines a three-stage Gemini prompt pipeline with a browser dashboard and an optional local n8n workflow.
 
-The app accepts feedback, runs a three stage Gemini prompt pipeline, saves analysis and refreshes a dashboard. It also supports a clearly labeled offline classifier when the API is unavailable.
+## Project Links
 
-## Live deployment
+- **Live Dashboard:** [https://pulsecart-feedback.onrender.com/](https://pulsecart-feedback.onrender.com/)
+- **GitHub Repository:** [https://github.com/subratapanda24/PulseCart-AI](https://github.com/subratapanda24/PulseCart-AI)
 
-- **Live app:** add your Render URL here after deploying.
-- **GitHub:** this repository.
+## System Overview
 
-### Deploy from GitHub with Render
+- **Feedback intake:** Accepts feedback text, customer category, product or service, date, rating and channel.
+- **Sentiment analysis:** Classifies feedback as Positive, Negative, Neutral, Mixed or Sarcastic and flags rating mismatches.
+- **Complaint classification:** Extracts a primary category, issue tags, severity and a concise summary.
+- **Recommendations:** Suggests actions, a responsible team and whether follow-up is needed.
+- **Dashboard:** Displays feedback totals, sentiment distribution, average ratings, complaint categories and follow-up records.
+- **Automation:** The included n8n workflow validates a local webhook request and forwards it to the application for analysis.
 
-1. Push this repository to GitHub. Keep `.env` and API keys out of Git.
-2. In Render, select **New → Blueprint**, connect GitHub and select this repository. Render reads `render.yaml` from the repository root.
-3. Enter your Gemini API key for `GEMINI_API_KEY` in Render. Set `GEMINI_MODEL` to a model available to your account if needed.
-4. Apply the blueprint and wait for the service to finish deploying. Open the `onrender.com` URL shown on the service page.
-5. Submit a synthetic comment. Check the result's **Mode** field: `gemini_live` means the model responded; `demo_fallback` means offline rules were used. Copy the public URL into this README and your submission.
+## Prompt Engineering
 
-Alternatively, create a Render **Web Service** from the repo with runtime Python, build command `python3 -m compileall -q app prompts`, start command `python3 app/server.py`, and the environment variables shown in `render.yaml`.
+The three prompt stages use explicit roles, contextual inputs, defined labels and JSON output formats.
 
-Render's free web service can sleep after inactivity. Its filesystem is temporary, so new feedback can disappear on restart or redeploy. For persistent storage, use a paid service with a disk and set `DATA_DIR` to a directory on that disk. The public demo is shared: enter synthetic data only. Public analysis is limited to 30 submissions per hour per running instance to limit API usage.
-
-The public app runs the analysis pipeline directly. The n8n export is included for local demonstration; its localhost webhook is not publicly reachable. See [n8n setup](n8n/README_N8N.md). If a separate hosted n8n service is required, change its HTTP Request node to the deployed app's `/api/analyze` URL and configure access in that service.
-
-## Run locally
-
-Requires Python 3; the app has no third party Python dependencies.
-
-```bash
-cp .env.example .env
-# Edit .env and set GEMINI_API_KEY if you want live Gemini analysis.
-python3 app/server.py
-```
-
-Open `http://localhost:8000`. Without a key, the app uses offline rules. For local n8n, follow [the setup guide](n8n/README_N8N.md).
-
-## Submission files
-
-| Item | Location |
+| Stage | Output |
 |---|---|
-| Application | `app/` |
-| Three prompts and comparisons | `prompts/` |
-| Sample feedback and sentiment report | `datasets/`, `data/`, `docs/Sentiment_Report.md` |
-| Five cases and recorded results | `datasets/test_cases_5.json`, `data/verification_results.csv` |
-| Workflow diagram and n8n export | `docs/Workflow_Diagram.png`, `n8n/` |
-| Final report and demo video | `submission/Final_Report.pdf`, `submission/Demo_Video.mp4` |
+| Sentiment analysis | Sentiment, confidence, rating mismatch and reasoning |
+| Complaint classification | Category, tags, severity and issue summary |
+| Recommendation generation | Actions, owner team and follow-up flag |
 
-The revised video shows the public Render dashboard and a saved n8n webhook record. The report documents the original local verification. The local n8n webhook was verified with offline analysis. See [verification notes](docs/Verification_Notes.md).
+The full templates are in [prompts/prompt_templates.py](prompts/prompt_templates.py). [Prompt comparisons](prompts/Prompt_Comparisons.md) document baseline examples and structured outputs. The baseline examples are illustrative; the recorded comparison outputs use offline rules rather than a controlled live Gemini experiment.
 
-## ZIP submission
+## Data and Verification
 
-The GitHub repository is the source of truth. A ZIP can be generated from the repository using GitHub **Code → Download ZIP**, or attached separately to the course portal. Do not commit a second ZIP containing the same files.
+- [Sample feedback dataset](datasets/sample_ecommerce_feedback.json) contains 12 synthetic records.
+- [Sentiment report](docs/Sentiment_Report.md) summarizes the recorded sample.
+- [Five verification cases](datasets/test_cases_5.json) cover clear, sarcastic, mixed, ambiguous and slang responses.
+- [Classification results](data/verification_results.csv) record matches for both sentiment and category on all five cases using the offline classifier.
+- [Verification notes](docs/Verification_Notes.md) describe the recorded checks and their limitations.
+
+The application labels offline results when Gemini is unavailable. A `gemini_live` mode indicates a completed model response. The five recorded cases do not establish general model accuracy.
+
+## Submission Materials
+
+| Material | File |
+|---|---|
+| Final report | [Final_Report.pdf](docs/Final_Report.pdf) |
+| Demonstration video | [Demo_Video.mp4](docs/Demo_Video.mp4) |
+| Workflow diagram | [Workflow_Diagram.png](docs/Workflow_Diagram.png) |
+| n8n workflow | [ecommerce_feedback_workflow.json](n8n/ecommerce_feedback_workflow.json) |
+| n8n editor screenshot | [n8n_Workflow_Editor.png](docs/n8n_Workflow_Editor.png) |
+| Demo narration | [Demo_Transcript.md](docs/Demo_Transcript.md) |
+
+The video shows the public dashboard and a saved n8n webhook record. The n8n workflow runs locally; the public Render service runs the application pipeline directly.
+
+## Architecture
+
+Feedback form or local webhook → Python application → Sentiment prompt → Classification prompt → Recommendation prompt → JSON store → Dashboard
+
+The application uses Python, HTML, CSS and JavaScript. Gemini provides model analysis when configured and reachable. Render hosts the web service, and GitHub stores the source and submission materials. The public demo is intended for synthetic feedback; hosted file storage may reset when the service restarts.
